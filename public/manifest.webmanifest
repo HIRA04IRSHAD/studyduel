@@ -1,0 +1,13 @@
+{
+  "name": "StudyDuel",
+  "short_name": "StudyDuel",
+  "description": "Competitive study tracker for two — DSA + GATE prep, focus sessions, streaks and daily duels.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#08090c",
+  "theme_color": "#08090c",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

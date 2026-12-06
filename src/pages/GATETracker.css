@@ -1,0 +1,898 @@
+/* GATE Tracker — page-specific styles (prefix: gate-) */
+
+.gate-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.gate-exam-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 260px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-full);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--warn);
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+}
+.gate-exam-pill svg {
+  flex-shrink: 0;
+}
+
+/* ================================================================ hero */
+.gate-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--you) 9%, var(--surface)) 0%,
+    var(--surface) 40%,
+    var(--surface) 60%,
+    color-mix(in srgb, var(--partner) 9%, var(--surface)) 100%
+  );
+}
+.gate-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+.gate-side {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+.gate-side.partner {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.gate-ring {
+  filter: drop-shadow(0 0 18px var(--you-glow));
+}
+.gate-side.partner .gate-ring {
+  filter: drop-shadow(0 0 18px var(--partner-glow));
+}
+.gate-ring-num {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text);
+}
+.gate-side-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.gate-side-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+.gate-side.partner .gate-side-name {
+  flex-direction: row-reverse;
+}
+.gate-crown {
+  display: inline-flex;
+  color: var(--warn);
+  flex-shrink: 0;
+  animation: pop 260ms var(--ease);
+}
+.gate-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+.gate-facts > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.gate-facts dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.gate-facts dd {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  white-space: nowrap;
+}
+.gate-facts dd small {
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--text-3);
+}
+.gate-side:not(.partner) .gate-facts dd {
+  color: var(--you);
+}
+.gate-side.partner .gate-facts dd {
+  color: var(--partner);
+}
+
+.gate-hero-vs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.gate-hero-vs .vs-badge {
+  width: 50px;
+  height: 50px;
+  font-size: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--surface-3) 60%, transparent);
+}
+.gate-lead {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.gate-lead.me {
+  color: var(--you);
+  background: var(--you-soft);
+  border-color: transparent;
+}
+.gate-lead.partner {
+  color: var(--partner);
+  background: var(--partner-soft);
+  border-color: transparent;
+}
+.gate-invite {
+  justify-content: center;
+  text-align: center;
+  border: 1px dashed color-mix(in srgb, var(--partner) 40%, var(--border));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--partner) 5%, transparent);
+}
+.gate-invite > * {
+  flex: 1;
+}
+.gate-hero-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================================ subjects */
+.gate-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 14px;
+}
+.gate-search {
+  flex: 0 1 260px;
+  min-width: 0;
+}
+.gate-subjects {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gate-subj {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+  min-width: 0;
+}
+.gate-subj:hover {
+  border-color: var(--border-strong);
+}
+.gate-subj.open {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+.gate-subj.complete {
+  border-color: color-mix(in srgb, var(--you) 35%, var(--border));
+}
+.gate-subj-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 12px 8px;
+  min-width: 0;
+}
+.gate-subj-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  transition: background var(--t-fast);
+}
+.gate-subj-toggle:hover:not(:disabled) {
+  background: var(--hover);
+}
+.gate-subj-toggle:disabled {
+  cursor: default;
+}
+.gate-subj-toggle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.gate-chev {
+  width: 16px;
+  height: 16px;
+  color: var(--text-3);
+  transform: rotate(-90deg);
+  transition: transform var(--t);
+}
+.gate-subj.open .gate-chev {
+  transform: none;
+}
+.gate-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 38px;
+  padding: 0 6px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  color: var(--tag-gate);
+  background: color-mix(in srgb, var(--tag-gate) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tag-gate) 24%, transparent);
+}
+.gate-subj.complete .gate-code {
+  color: var(--you);
+  background: var(--you-soft);
+  border-color: color-mix(in srgb, var(--you) 30%, transparent);
+}
+.gate-subj-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.gate-subj-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.gate-weight {
+  flex-shrink: 0;
+  height: 20px;
+  font-size: 11px;
+}
+.gate-complete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--you);
+  color: var(--text-inverse);
+  flex-shrink: 0;
+  animation: pop 220ms var(--ease);
+}
+.gate-complete svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 3.2;
+}
+.gate-subj-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 520px;
+}
+.gate-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 10px;
+}
+.gate-bar-pct {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--you);
+  white-space: nowrap;
+}
+.gate-bar.partner .gate-bar-pct {
+  font-weight: 550;
+  color: var(--partner);
+}
+.gate-bar-pct svg {
+  color: var(--warn);
+  flex-shrink: 0;
+}
+.gate-subj-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+.gate-subj-meta b {
+  color: var(--text);
+  font-weight: 650;
+}
+
+/* PYQ counter */
+.gate-pyq {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+.gate-pyq-label {
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.gate-pyq-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.gate-subj.open .gate-pyq-ctrl {
+  background: var(--surface-2);
+}
+.gate-pyq-ctrl .icon-btn:disabled {
+  opacity: 0.35;
+}
+.gate-pyq-ctrl .gate-pyq-plus {
+  color: var(--you);
+}
+.gate-pyq-ctrl .gate-pyq-plus:hover:not(:disabled) {
+  color: var(--you);
+  background: var(--you-soft);
+}
+.gate-pyq-val {
+  min-width: 26px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--you);
+}
+.gate-pyq-five {
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--you);
+  background: var(--you-soft);
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+.gate-pyq-five:hover {
+  background: color-mix(in srgb, var(--you) 24%, transparent);
+}
+.gate-pyq-five:active {
+  transform: scale(0.95);
+}
+.gate-pyq-partner {
+  max-width: 150px;
+  color: var(--partner);
+}
+
+/* Expanded body: topic checklist */
+.gate-subj-body {
+  padding: 0 14px 12px;
+  animation: rise 200ms var(--ease);
+}
+.gate-topics {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+.gate-topic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 4px 10px 12px;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  min-width: 0;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+.gate-topic:hover {
+  background: var(--hover);
+}
+.gate-topic.s1 {
+  border-left-color: color-mix(in srgb, var(--you) 55%, transparent);
+}
+.gate-topic.s2 {
+  border-left-color: var(--you);
+}
+.gate-topic-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.gate-topic-label {
+  font-size: 13.5px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.gate-topic.s2 .gate-topic-label {
+  color: var(--text-2);
+}
+.gate-topic-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* 3-state status picker */
+.gate-status {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.gate-status button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+  white-space: nowrap;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.gate-status button svg {
+  width: 13px;
+  height: 13px;
+}
+.gate-status button:hover:not(.active) {
+  color: var(--text);
+  background: var(--hover);
+}
+.gate-status button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.gate-status button.v0.active {
+  color: var(--text);
+  background: var(--surface-3);
+}
+.gate-status button.v1.active {
+  color: var(--you);
+  background: var(--you-soft);
+}
+.gate-status button.v2.active {
+  color: var(--text-inverse);
+  background: var(--you);
+  box-shadow: 0 0 12px var(--you-glow);
+}
+
+/* Partner status indicator */
+.gate-pmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.6px dashed color-mix(in srgb, var(--partner) 45%, transparent);
+  color: var(--partner);
+}
+.gate-pmark svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+}
+.gate-pmark.s1 {
+  border-style: solid;
+  border-color: var(--partner);
+  background: var(--partner-soft);
+}
+.gate-pmark.s2 {
+  border-style: solid;
+  border-color: var(--partner);
+  background: var(--partner);
+  color: var(--text-inverse);
+}
+.gate-subj-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+}
+.gate-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gate-key .gate-pmark {
+  width: 16px;
+  height: 16px;
+}
+.gate-key .gate-pmark svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* ====================================================== weekly targets */
+.gate-targets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+.gate-tcard.own {
+  border-top: 3px solid var(--you);
+}
+.gate-tcard.partner {
+  border-top: 3px solid var(--partner);
+}
+.gate-tcount {
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.gate-tcard.own .gate-tcount.all {
+  color: var(--you);
+  background: var(--you-soft);
+  border-color: transparent;
+}
+.gate-tcard.partner .gate-tcount.all {
+  color: var(--partner);
+  background: var(--partner-soft);
+  border-color: transparent;
+}
+.gate-tprogress {
+  margin: -4px 0 14px;
+}
+.gate-add {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.gate-add .input {
+  flex: 1;
+  min-width: 0;
+}
+.gate-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.gate-suggest-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-basis: 100%;
+}
+.gate-suggest-label svg {
+  color: var(--warn);
+}
+.gate-suggest .chip {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gate-tlist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.gate-target {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+.gate-target:last-child {
+  border-bottom: none;
+}
+.gate-target-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+  transition: color var(--t-fast);
+}
+.gate-target.done .gate-target-text {
+  color: var(--text-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-3);
+}
+.gate-hover {
+  opacity: 0;
+  transition: opacity var(--t-fast);
+}
+.gate-target:hover .gate-hover,
+.gate-target:focus-within .gate-hover {
+  opacity: 1;
+}
+@media (hover: none) {
+  .gate-hover {
+    opacity: 1;
+  }
+}
+
+.gate-history {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+.gate-history-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.gate-history-toggle:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+.gate-history-chev {
+  transition: transform var(--t);
+}
+.gate-history-toggle[aria-expanded="true"] .gate-history-chev {
+  transform: rotate(180deg);
+}
+.gate-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+  animation: rise 200ms var(--ease);
+}
+.gate-history-week {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.gate-history-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.gate-history-week ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gate-history-week li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gate-history-week li svg {
+  margin-top: 3px;
+}
+.gate-tcard.own .gate-history-week li.done svg {
+  color: var(--you);
+}
+.gate-tcard.partner .gate-history-week li.done svg {
+  color: var(--partner);
+}
+
+/* ========================================================== responsive */
+@media (max-width: 1100px) {
+  .gate-hero-grid {
+    gap: 16px;
+  }
+  .gate-side {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .gate-side.partner {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .gate-side-info {
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .gate-targets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gate-status button span {
+    display: none;
+  }
+  .gate-status button {
+    padding: 0 9px;
+  }
+}
+
+@media (max-width: 720px) {
+  .gate-hero {
+    background: var(--surface);
+  }
+  .gate-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gate-side,
+  .gate-side.partner {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+  }
+  .gate-side.partner .gate-side-name {
+    flex-direction: row;
+  }
+  .gate-invite {
+    padding: 4px;
+  }
+  .gate-hero-vs {
+    flex-direction: row;
+    justify-content: center;
+  }
+  .gate-hero-vs::before,
+  .gate-hero-vs::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .gate-hero-vs .vs-badge {
+    width: 40px;
+    height: 40px;
+    font-size: 12px;
+  }
+
+  .gate-search {
+    flex: 1 1 100%;
+  }
+
+  .gate-subj-head {
+    flex-wrap: wrap;
+    padding: 10px 10px 12px 6px;
+  }
+  .gate-subj-toggle {
+    flex-basis: 100%;
+  }
+  .gate-pyq {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px;
+    padding-left: 34px;
+  }
+  .gate-pyq-label {
+    margin-right: auto;
+  }
+  .gate-pyq-partner {
+    max-width: 40%;
+  }
+  .gate-subj-body {
+    padding: 0 10px 10px;
+  }
+  .gate-topic {
+    flex-wrap: wrap;
+    padding: 10px 2px 10px 10px;
+  }
+  .gate-topic-main {
+    flex: 1 1 180px;
+  }
+  .gate-topic-side {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Ring on top, facts full-width below — avoids squeezing four stats next to a 128px ring. */
+  .gate-side,
+  .gate-side.partner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .gate-side .gate-ring {
+    align-self: center;
+  }
+  .gate-side-name {
+    justify-content: center;
+  }
+  .gate-side .gate-side-info > .xs {
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .gate-facts dd {
+    font-size: 17px;
+  }
+  .gate-code {
+    min-width: 40px;
+    height: 34px;
+    font-size: 11.5px;
+  }
+  .gate-subj-toggle {
+    gap: 9px;
+  }
+  .gate-subj-title {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+}

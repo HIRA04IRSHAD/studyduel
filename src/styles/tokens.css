@@ -1,0 +1,145 @@
+/* Design tokens — dark is the default, light via <html data-theme="light"> */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #08090c;
+  --bg-glow: radial-gradient(900px 520px at 0% -10%, rgba(34, 195, 142, 0.07), transparent 60%),
+    radial-gradient(900px 520px at 100% -5%, rgba(143, 132, 245, 0.08), transparent 60%);
+  --surface: #101217;
+  --surface-2: #151820;
+  --surface-3: #1b1f29;
+  --surface-glass: rgba(16, 18, 23, 0.72);
+  --hover: rgba(255, 255, 255, 0.045);
+  --active: rgba(255, 255, 255, 0.07);
+  --border: #20242e;
+  --border-strong: #2c3140;
+  --ring: rgba(34, 195, 142, 0.45);
+
+  --text: #eef0f5;
+  --text-2: #a5abb9;
+  --text-3: #6c7385;
+  --text-inverse: #07110d;
+
+  /* duel identities — you = green, partner = purple (from the original prototype) */
+  --you: #22c38e;
+  --you-strong: #17a676;
+  --you-soft: rgba(34, 195, 142, 0.14);
+  --you-glow: rgba(34, 195, 142, 0.35);
+  --partner: #8f84f5;
+  --partner-strong: #7468ea;
+  --partner-soft: rgba(143, 132, 245, 0.16);
+  --partner-glow: rgba(143, 132, 245, 0.35);
+
+  --danger: #f05d5e;
+  --danger-soft: rgba(240, 93, 94, 0.14);
+  --warn: #f5a524;
+  --warn-soft: rgba(245, 165, 36, 0.14);
+  --info: #4da3ff;
+  --info-soft: rgba(77, 163, 255, 0.14);
+  --success: var(--you);
+
+  --tag-dsa: #5aa9ff;
+  --tag-gate: #f5b03c;
+  --tag-math: #f472b6;
+  --tag-apt: #22d3ee;
+  --tag-rev: #a3e635;
+  --tag-other: #9ca3af;
+
+  --easy: #22c38e;
+  --medium: #f5a524;
+  --hard: #f05d5e;
+
+  --heat-0: #161a22;
+  --heat-1: rgba(34, 195, 142, 0.25);
+  --heat-2: rgba(34, 195, 142, 0.45);
+  --heat-3: rgba(34, 195, 142, 0.7);
+  --heat-4: #22c38e;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.75);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f5f6f9;
+  --bg-glow: radial-gradient(900px 520px at 0% -10%, rgba(34, 195, 142, 0.1), transparent 60%),
+    radial-gradient(900px 520px at 100% -5%, rgba(143, 132, 245, 0.1), transparent 60%);
+  --surface: #ffffff;
+  --surface-2: #f7f8fb;
+  --surface-3: #eef0f5;
+  --surface-glass: rgba(255, 255, 255, 0.8);
+  --hover: rgba(15, 23, 42, 0.04);
+  --active: rgba(15, 23, 42, 0.07);
+  --border: #e4e7ee;
+  --border-strong: #d3d8e2;
+  --ring: rgba(23, 166, 118, 0.35);
+
+  --text: #111421;
+  --text-2: #4d5466;
+  --text-3: #8a91a3;
+  --text-inverse: #ffffff;
+
+  --you: #12a272;
+  --you-strong: #0d8a60;
+  --you-soft: rgba(18, 162, 114, 0.11);
+  --you-glow: rgba(18, 162, 114, 0.25);
+  --partner: #6f62e8;
+  --partner-strong: #5a4cd8;
+  --partner-soft: rgba(111, 98, 232, 0.11);
+  --partner-glow: rgba(111, 98, 232, 0.25);
+
+  --danger: #e0393b;
+  --danger-soft: rgba(224, 57, 59, 0.1);
+  --warn: #d98a06;
+  --warn-soft: rgba(217, 138, 6, 0.12);
+  --info: #1d7fe6;
+  --info-soft: rgba(29, 127, 230, 0.1);
+
+  --tag-dsa: #1d7fe6;
+  --tag-gate: #d08700;
+  --tag-math: #db2777;
+  --tag-apt: #0891b2;
+  --tag-rev: #4d7c0f;
+  --tag-other: #6b7280;
+
+  --easy: #12a272;
+  --medium: #d98a06;
+  --hard: #e0393b;
+
+  --heat-0: #eceff4;
+  --heat-1: rgba(18, 162, 114, 0.22);
+  --heat-2: rgba(18, 162, 114, 0.42);
+  --heat-3: rgba(18, 162, 114, 0.68);
+  --heat-4: #12a272;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 30px 70px -20px rgba(15, 23, 42, 0.3);
+}
+
+:root {
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", var(--font);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 999px;
+
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 72px;
+  --topbar-h: 64px;
+  --content-max: 1240px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 120ms var(--ease);
+  --t: 200ms var(--ease);
+  --t-slow: 420ms var(--ease);
+}

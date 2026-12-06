@@ -12,6 +12,19 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_APP_ID,
 };
 
-const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getDatabase(app);
+/** True when the .env file provides enough config to talk to Firebase. */
+export const firebaseConfigured = Boolean(
+  firebaseConfig.apiKey && firebaseConfig.databaseURL && firebaseConfig.projectId
+);
+
+let app = null;
+let auth = null;
+let db = null;
+
+if (firebaseConfigured) {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getDatabase(app);
+}
+
+export { app, auth, db };

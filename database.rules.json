@@ -1,0 +1,46 @@
+{
+  // StudyDuel Realtime Database rules.
+  // Not deployed automatically — review, then run:  firebase deploy --only database
+  // (and add  "database": { "rules": "database.rules.json" }  to firebase.json).
+  "rules": {
+    // Username registry: readable before sign-up (uniqueness check), claim-once.
+    "usernames": {
+      ".read": true,
+      "$name": {
+        ".write": "auth != null && (!data.exists() || data.val() === auth.uid) && (!newData.exists() || newData.val() === auth.uid)"
+      }
+    },
+
+    // Private account record (username, email, teamId).
+    "users": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+
+    "teams": {
+      "$teamId": {
+        // Only members can read the team. Writing is allowed for members, or for a
+        // signed-in user adding themselves as a member (create / join).
+        ".read": "auth != null && root.child('teams').child($teamId).child('members').child(auth.uid).exists()",
+        ".write": "auth != null && (root.child('teams').child($teamId).child('members').child(auth.uid).exists() || newData.child('members').child(auth.uid).exists())",
+
+        // Needed to check a code exists / isn't full before joining.
+        "members": {
+          ".read": "auth != null",
+          "$uid": {
+            ".validate": "newData.isString()"
+          }
+        },
+
+        // Lets a re-joining user see their own previous profile.
+        "profiles": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid"
+          }
+        }
+      }
+    }
+  }
+}
