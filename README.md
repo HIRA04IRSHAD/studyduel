@@ -56,8 +56,8 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the code layout, data model and conve
    ```
    (Without a `.env`, the app runs in demo mode only.)
 3. `npm run dev`
-4. Optional: review `database.rules.json` and deploy it with `firebase deploy --only database`
-   (add `"database": { "rules": "database.rules.json" }` to `firebase.json` first).
+4. Deploy: `npm run build && firebase deploy` (hosting + the Realtime Database rules in `database.rules.json`:
+   only team members can read or change a team's data, and each account record is private to its owner).
 
 Existing data from the first version (tasks, topic counts, GATE counts, timetable, resources, taunts, exams) is read
 as-is and upgraded automatically the first time each user signs in.

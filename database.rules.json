@@ -1,43 +1,46 @@
 {
   // StudyDuel Realtime Database rules.
-  // Not deployed automatically — review, then run:  firebase deploy --only database
-  // (and add  "database": { "rules": "database.rules.json" }  to firebase.json).
+  // Deploy with:  firebase deploy --only database
   "rules": {
-    // Username registry: readable before sign-up (uniqueness check), claim-once.
+    // Username registry: a single name can be looked up before sign-up
+    // (uniqueness check), but the full list can't be read. Claim-once.
     "usernames": {
-      ".read": true,
       "$name": {
+        ".read": true,
         ".write": "auth != null && (!data.exists() || data.val() === auth.uid) && (!newData.exists() || newData.val() === auth.uid)"
       }
     },
 
-    // Private account record (username, email, teamId).
+    // Private account record (username, email, teamId): only its owner.
     "users": {
       "$uid": {
-        ".read": "auth != null",
+        ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid"
       }
     },
 
     "teams": {
       "$teamId": {
-        // Only members can read the team. Writing is allowed for members, or for a
-        // signed-in user adding themselves as a member (create / join).
-        ".read": "auth != null && root.child('teams').child($teamId).child('members').child(auth.uid).exists()",
-        ".write": "auth != null && (root.child('teams').child($teamId).child('members').child(auth.uid).exists() || newData.child('members').child(auth.uid).exists())",
+        // Only members can read or change a team's data.
+        ".read": "auth != null && data.child('members').child(auth.uid).exists()",
+        ".write": "auth != null && data.child('members').child(auth.uid).exists()",
 
-        // Needed to check a code exists / isn't full before joining.
+        // Anyone signed in can check a code exists / isn't full before joining,
+        // and can add or remove only themselves.
         "members": {
           ".read": "auth != null",
           "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
             ".validate": "newData.isString()"
           }
         },
 
-        // Lets a re-joining user see their own previous profile.
+        // A joining user writes their own profile in the same update as their
+        // membership, and can see a previous profile when re-joining.
         "profiles": {
           "$uid": {
-            ".read": "auth != null && auth.uid === $uid"
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && newData.parent().parent().child('members').child(auth.uid).exists()"
           }
         }
       }

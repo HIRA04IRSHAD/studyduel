@@ -39,7 +39,7 @@ function PageSkeleton() {
 
 function TeamGate({ children }) {
   const { loading, error } = useTeam();
-  const { signOut } = useAuth();
+  const { signOut, leaveTeam } = useAuth();
   if (error)
     return (
       <div className="splash" style={{ padding: 24 }}>
@@ -48,7 +48,14 @@ function TeamGate({ children }) {
             Couldn't load your team data ({error.code || error.message}). If this keeps happening, check your Firebase Realtime Database
             rules — see <code>database.rules.json</code> in the project.
           </Callout>
-          <Button onClick={signOut}>Sign out</Button>
+          <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+            {/permission/i.test(`${error.code} ${error.message}`) && (
+              <Button variant="primary" onClick={() => leaveTeam().catch(() => {})}>
+                Choose another team
+              </Button>
+            )}
+            <Button onClick={signOut}>Sign out</Button>
+          </div>
         </div>
       </div>
     );
